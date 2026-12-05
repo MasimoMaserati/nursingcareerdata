@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const articles = [
+  { title: 'BSN vs. ADN: Which Nursing Degree Should You Choose First?', href: '/nursing-career-comparisons/bsn-vs-adn/', description: 'Compare RN education routes, time, cost, career flexibility, and the RN-to-BSN option.' },
+  { title: 'LPN vs. RN: Education, Scope of Care, and Salary', href: '/nursing-career-comparisons/lpn-vs-rn/', description: 'Understand the different licenses, education pathways, responsibilities, and wage data.' },
+  { title: 'RN vs. Nurse Practitioner: Roles, Education, and Pay', href: '/nursing-career-comparisons/rn-vs-nurse-practitioner/', description: 'See how registered nursing and advanced practice differ in training, responsibilities, and compensation.' },
+  { title: 'Staff Nursing vs. Agency Nursing', href: '/nursing-career-comparisons/staff-vs-agency-nursing/', description: 'Compare direct employment and agency assignments, including scheduling and benefits trade-offs.' },
+  { title: 'Hospital Nursing vs. Clinic Nursing', href: '/nursing-career-comparisons/hospital-vs-clinic-nursing/', description: 'Explore differences in pace, schedules, patient flow, and work environments.' },
+];
+---
+<BaseLayout title="Nursing Career Comparisons" description="Practical, source-based comparisons of nursing degrees, licenses, career paths, and work settings in the United States.">
+<main>
+<p class="eyebrow">Nursing Career Comparisons</p>
+<h1>Compare nursing paths before you choose one.</h1>
+<p class="lead">Clear explanations of nursing education, roles, work settings, and career trade-offs. We distinguish national wage estimates from employer-specific pay and note where licensing rules vary by state.</p>
+<div class="grid">
+{articles.map((article) => <article class="panel"><h2><a href={article.href}>{article.title}</a></h2><p class="muted">{article.description}</p><a href={article.href}>Read comparison →</a></article>)}
+</div>
+<p class="muted">This section is educational and is not a substitute for advice from a state board of nursing, an accredited school, or an employer. Requirements and job conditions can vary by location.</p>
+</main>
+</BaseLayout>
