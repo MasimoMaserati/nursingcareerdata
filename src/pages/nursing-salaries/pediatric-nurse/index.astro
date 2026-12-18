@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import wages from '../../../data/rn-state-wages.json';
+
+const states = wages
+  .filter((item) => item.annualMedianWage != null && item.referenceYear)
+  .sort((a, b) => b.annualMedianWage - a.annualMedianWage);
+const referenceYear = states[0]?.referenceYear ?? 2025;
+const money = (value) => value == null ? '—' : new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', maximumFractionDigits: 0
+}).format(value);
+const faq = [
+  {
+    question: 'What is the average salary of a pediatric nurse?',
+    answer: 'There is no single reliable national BLS wage figure specifically for pediatric registered nurses. Pediatric nurses are generally included in the broader Registered Nurses occupation, so the RN wage data on this page is a benchmark for the occupation as a whole, not a pediatric-nurse-specific average.'
+  },
+  {
+    question: 'Which state pays pediatric nurses the most?',
+    answer: 'The state table ranks all Registered Nurses by the BLS annual median wage. It does not establish a ranking of pediatric nurses specifically, because the BLS state estimates used here are not broken out by pediatric specialty.'
+  },
+  {
+    question: 'Do pediatric nurses earn more than other registered nurses?',
+    answer: 'Pay can vary with employer, location, experience, shift, responsibilities, and specialty. The BLS OEWS occupation data does not provide a direct pediatric-RN-versus-other-RN comparison, so a general claim that pediatric nurses earn more or less would not be supported by this dataset.'
+  },
+  {
+    question: 'What affects a pediatric nurse salary?',
+    answer: 'Potential factors include geographic labor market, years of experience, education, employer, care setting, shift differentials, and additional responsibilities or credentials. Individual job offers may differ from broad occupation-level wage estimates.'
+  },
+  {
+    question: 'Does the BLS publish pediatric nurse salaries by state?',
+    answer: 'The BLS OEWS estimates used here report Registered Nurses (SOC 29-1141), not a separate pediatric registered nurse occupation. The state figures should therefore be read as general RN benchmarks, not pediatric specialty pay.'
+  }
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer }
+  }))
+};
+---
+<BaseLayout
+  title={`Pediatric Nurse Salary by State: RN Wage Data (${referenceYear})`}
+  description={`Explore pediatric nurse salary information and compare official BLS Registered Nurse wage estimates by state for May ${referenceYear}. Learn what the data can—and cannot—tell you about pediatric RN pay.`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <main>
+    <p class="eyebrow">Nursing salary guide · U.S. wage data</p>
+    <h1>Pediatric Nurse Salary by State</h1>
+    <p class="lead">How much do pediatric nurses make? The honest answer is that available federal wage data does not isolate pediatric registered nurses as a separate occupation. This guide explains that limitation and provides state-by-state Registered Nurse benchmarks so readers can compare the broader RN labor market.</p>
+
+    <section class="notice" aria-label="Important salary data note">
+      <strong>Important distinction</strong>
+      <p>The figures in the state table are BLS estimates for all Registered Nurses (SOC 29-1141), not pediatric nurses specifically. They are useful context, but they must not be interpreted as pediatric-specialty salary estimates.</p>
+    </section>
+
+    <section>
+      <h2>How much do pediatric nurses make?</h2>
+      <p>Pediatric registered nurses care for infants, children, and adolescents in settings such as children's hospitals, general hospitals, outpatient clinics, physician offices, and community health services. Their compensation depends on the local labor market and the details of the job.</p>
+      <p>The U.S. Bureau of Labor Statistics (BLS) publishes wage estimates for Registered Nurses, but the OEWS occupation data used for this guide does not provide a separate pediatric-RN wage category by state. For that reason, we do not present a made-up national pediatric average or label general RN wages as pediatric pay.</p>
+      <p>For a reliable starting point, compare the general RN wage benchmark in the state where you plan to work, then review actual pediatric RN job postings from hospitals and health systems in that market.</p>
+    </section>
+
+    <section>
+      <h2>Registered Nurse salary by state: a benchmark for pediatric nurses</h2>
+      <p>The table below uses BLS Occupational Employment and Wage Statistics (OEWS) annual median wages for Registered Nurses, May {referenceYear}. These values cover the RN occupation as a whole. They are not specialty-specific pediatric salary figures.</p>
+      {states.length > 0 ? (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Rank</th><th scope="col">State / district</th><th scope="col">RN annual median wage</th><th scope="col">RN hourly median wage</th></tr>
+            </thead>
+            <tbody>
+              {states.map((item, index) => (
+                <tr>
+                  <td>{index + 1}</td>
+                  <th scope="row"><a href={`/nursing-salary/registered-nurse/${item.stateSlug}/`}>{item.state}</a></th>
+                  <td>{money(item.annualMedianWage)}</td>
+                  <td>{item.hourlyMedianWage == null ? '—' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(item.hourlyMedianWage)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <p class="notice">The BLS state wage data was not available in this build. Please use the <a href="/nursing-salary/registered-nurse/">Registered Nurse salary page</a> for the current dataset.</p>
+      )}
+      <p class="muted">Source: BLS OEWS, May {referenceYear}, occupation 29-1141 (Registered Nurses). The table is a broad RN benchmark and does not rank pediatric nursing salaries.</p>
+      <p><a href="/nursing-salary/registered-nurse/">View the complete Registered Nurse salary dataset and methodology →</a></p>
+    </section>
+
+    <section>
+      <h2>What can change a pediatric RN's pay?</h2>
+      <ul>
+        <li><strong>Location:</strong> wages and living costs differ across states and metropolitan areas.</li>
+        <li><strong>Experience:</strong> employers may offer different pay levels based on relevant nursing experience and demonstrated skills.</li>
+        <li><strong>Care setting:</strong> children's hospitals, general hospitals, outpatient clinics, and physician offices may have different pay structures.</li>
+        <li><strong>Schedule:</strong> some employers offer additional compensation for nights, weekends, holidays, or on-call work.</li>
+        <li><strong>Role and qualifications:</strong> unit responsibilities, leadership duties, education, and relevant credentials may affect an individual offer.</li>
+      </ul>
+      <p>These are factors to investigate when comparing job offers, not a formula for calculating a guaranteed salary premium.</p>
+    </section>
+
+    <section>
+      <h2>Where do pediatric nurses work?</h2>
+      <p>Pediatric RNs work in a range of environments, including inpatient pediatric units, emergency departments, neonatal and pediatric intensive care units, outpatient specialty clinics, primary care offices, and community settings. Duties and required experience vary by role and employer.</p>
+      <p>When comparing opportunities, look beyond the job title. Review the patient population, acuity, staffing model, shift expectations, orientation, benefits, and whether the position requires previous pediatric or specialty experience.</p>
+    </section>
+
+    <section>
+      <h2>How to become a pediatric registered nurse</h2>
+      <p>The usual starting point is to qualify as a Registered Nurse: complete an approved nursing education program, meet the requirements of the state board of nursing, and pass the NCLEX-RN. Pediatric-focused clinical experience, employer orientation, and relevant continuing education can help prepare nurses for pediatric roles. Specific requirements differ by employer and position.</p>
+      <p>Explore our <a href="/nursing-career-comparisons/bsn-vs-adn/">BSN vs. ADN guide</a> to compare common RN education pathways, and see the <a href="/nursing-salary/registered-nurse/">RN salary data by state</a> for broader wage context.</p>
+    </section>
+
+    <section>
+      <h2>Frequently asked questions</h2>
+      {faq.map((item) => (
+        <details>
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </section>
+
+    <section class="sources">
+      <h2>Sources and methodology</h2>
+      <ul>
+        <li><a href="https://www.bls.gov/oes/" rel="noopener noreferrer">U.S. Bureau of Labor Statistics: Occupational Employment and Wage Statistics</a> — May {referenceYear} Registered Nurses (SOC 29-1141).</li>
+        <li><a href="https://www.bls.gov/ooh/healthcare/registered-nurses.htm" rel="noopener noreferrer">BLS Occupational Outlook Handbook: Registered Nurses</a> — occupation overview, work settings, and career information.</li>
+        <li><a href="https://www.ncsbn.org/nursing-regulation/licensure.page" rel="noopener noreferrer">National Council of State Boards of Nursing</a> — nursing licensure information.</li>
+      </ul>
+      <p class="muted">We use the BLS state wage estimates as general RN context because the cited OEWS data does not separately identify pediatric registered nurses. No pediatric-specific state salary figures are inferred from these RN-wide estimates.</p>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .notice{padding:18px 20px;border:1px solid #d7e4ef;border-left:4px solid #2563a6;border-radius:12px;background:#f1f7fc;margin:24px 0}
+  .notice p{margin-bottom:0}
+  .table-wrap{overflow-x:auto;margin:22px 0;background:white;border:1px solid #e1e8f0;border-radius:12px}
+  table{width:100%;min-width:620px;border-collapse:collapse}
+  th,td{padding:12px 14px;border-bottom:1px solid #e1e8f0;text-align:left}
+  thead th{background:#edf3f8;color:#102a43}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  .muted{color:#617589}
+  details{padding:15px 0;border-bottom:1px solid #e1e8f0}
+  summary{cursor:pointer;font-weight:700;color:#102a43}
+  details p{color:#526579;margin-bottom:0}
+  .sources{padding-top:8px}
+</style>
