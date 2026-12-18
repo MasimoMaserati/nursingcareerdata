@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const pathways = [
+  { name: 'ADN / ASN', duration: 'About 2 years in the nursing program', total: 'Often 2–3+ years', detail: 'An associate degree is a common route to RN eligibility. Prerequisite courses, competitive admission, and waitlists can add time before the nursing sequence begins.' },
+  { name: 'Traditional BSN', duration: 'About 4 years', total: 'Usually about 4 years', detail: 'A bachelor’s program combines nursing courses and supervised clinical experience with broader university coursework.' },
+  { name: 'Accelerated BSN (ABSN)', duration: 'Often 11–18 months', total: 'About 1–2 years, plus any missing prerequisites and licensure steps', detail: 'Designed for people who already hold a bachelor’s degree in another field. These programs are intensive and commonly require prerequisite science courses.' },
+  { name: 'Hospital diploma', duration: 'Often 2–3 years', total: 'Varies; programs are less common', detail: 'A smaller number of hospital-based diploma programs remain available. Confirm that the program is approved by the state board of nursing.' }
+];
+
+const faq = [
+  { q: 'What is the fastest way to become an RN?', a: 'For someone without a prior bachelor’s degree, an ADN program is often a relatively short route. For someone who already has a bachelor’s degree in another subject, an accelerated BSN may take about 11–18 months. Admission prerequisites and state licensure steps add time.' },
+  { q: 'Can I become an RN in one year?', a: 'It is uncommon to complete the full path from no college prerequisites to RN licensure in one year. Some accelerated nursing programs approach that length, but they are generally intended for people who already hold a bachelor’s degree and have completed required prerequisites.' },
+  { q: 'Does an ADN make me a registered nurse?', a: 'An approved ADN or ASN program can make a graduate eligible to apply for the NCLEX-RN. Passing the exam is not itself the license; the state board must issue the RN license before the person practices as an RN.' },
+  { q: 'How long does it take to get licensed after nursing school?', a: 'The timing varies with exam scheduling, background checks, application processing, and the state board. Plan for additional time after graduation rather than assuming the license is issued on graduation day.' },
+  { q: 'Is a BSN required to become an RN?', a: 'No. An approved associate degree, bachelor’s degree, or qualifying diploma program can lead to RN licensure eligibility. Some employers prefer or require a BSN, so check job postings in the area where you plan to work.' }
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+};
+---
+<BaseLayout title="How Long Does It Take to Become an RN?" description="Compare the time it takes to become a registered nurse through ADN, BSN, accelerated BSN, and diploma pathways, including prerequisites, the NCLEX-RN, and state licensure.">
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+<main>
+  <p class="eyebrow">Nursing Career Guide · RN Education</p>
+  <h1>How Long Does It Take to Become an RN?</h1>
+  <p class="lead">For many students, becoming a registered nurse takes about two to four years of nursing education. The actual calendar time depends on your previous education, prerequisite courses, program availability, and the licensing process after graduation.</p>
+
+  <section class="panel takeaway">
+    <h2>The short answer</h2>
+    <p><strong>ADN:</strong> often about two years in the nursing program, with prerequisites potentially adding time.</p>
+    <p><strong>Traditional BSN:</strong> typically about four years.</p>
+    <p><strong>Accelerated BSN:</strong> often 11–18 months for people who already have a bachelor’s degree, assuming prerequisites are complete.</p>
+    <p class="muted">These are typical program timelines, not guarantees. Admission delays, part-time study, course repeats, and licensing steps can extend the total time.</p>
+  </section>
+
+  <h2>RN education paths and typical timelines</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Pathway</th><th scope="col">Program time</th><th scope="col">What to expect</th></tr></thead>
+      <tbody>
+        {pathways.map((path) => <tr><th scope="row">{path.name}</th><td><strong>{path.duration}</strong><br /><span class="muted">{path.total}</span></td><td>{path.detail}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">The American Nurses Association describes ADN study as usually taking two to three years; the American Association of Colleges of Nursing reports accelerated baccalaureate programs can take 11–18 months. Individual schools set their own curriculum and admission requirements.</p>
+
+  <h2>1. ADN or ASN: a common route to RN licensure</h2>
+  <p>An Associate Degree in Nursing (ADN) or Associate of Science in Nursing (ASN) is commonly offered by community colleges and other nursing schools. The nursing portion is often around two years for a full-time student after admission, but that does not always include prerequisite coursework.</p>
+  <p>Before starting the nursing sequence, a school may require anatomy and physiology, microbiology, English, psychology, or other general education classes. Applicants may also face limited seats, application deadlines, or waitlists. Those factors explain why the full path can take longer than the advertised program length.</p>
+
+  <h2>2. Traditional BSN: usually a four-year degree</h2>
+  <p>A traditional Bachelor of Science in Nursing (BSN) program is typically structured as a four-year undergraduate degree. It includes nursing coursework and supervised clinical experience, along with broader coursework in areas such as communication, leadership, and the sciences.</p>
+  <p>A BSN is not the only route to becoming an RN. However, some employers prefer or require a bachelor’s degree for certain positions, and a BSN may provide a more direct foundation for later graduate study. Check local employer requirements rather than assuming every RN job has the same education standard.</p>
+
+  <h2>3. Accelerated BSN: for people who already have a degree</h2>
+  <p>Accelerated BSN programs are designed for students who already hold a bachelor’s degree in a non-nursing field. AACN reports that accelerated baccalaureate programs can take approximately 11–18 months. Some students need additional prerequisite courses before they can begin, so the calendar time from application to graduation may be longer.</p>
+  <p>These programs are intensive. A shorter published duration does not mean the coursework or clinical requirements are lighter. Confirm program approval, admission prerequisites, clinical placement arrangements, and total cost before enrolling.</p>
+
+  <h2>4. The steps after nursing school: NCLEX-RN and state licensure</h2>
+  <p>Graduating from a nursing program is not the final step. To practice as a registered nurse, graduates generally must:</p>
+  <ol>
+    <li>Complete an RN program approved by the relevant state board of nursing.</li>
+    <li>Apply for authorization to test and meet the board’s application requirements.</li>
+    <li>Register for and pass the NCLEX-RN examination.</li>
+    <li>Meet the state board’s remaining requirements and receive an RN license.</li>
+  </ol>
+  <p>Processing times vary by state and by applicant. Background checks, documentation, exam scheduling, and board processing can add weeks or longer. Always confirm the current requirements with the state board where you intend to practice.</p>
+
+  <h2>What can make the process take longer?</h2>
+  <ul>
+    <li><strong>Prerequisites:</strong> required science and general education courses may need to be completed before admission.</li>
+    <li><strong>Competitive admission:</strong> some programs admit fewer students than apply, which can mean waiting for the next cohort.</li>
+    <li><strong>Course availability:</strong> clinical placements and required courses may only be offered in a specific sequence.</li>
+    <li><strong>Part-time enrollment:</strong> taking fewer courses per term usually extends the timeline.</li>
+    <li><strong>Repeating a course:</strong> a failed or withdrawn course can delay progression if it is a prerequisite for later classes.</li>
+    <li><strong>Licensure processing:</strong> the NCLEX and state board process happen after graduation and take additional time.</li>
+  </ul>
+
+  <h2>How to choose the right RN pathway</h2>
+  <p>If entering the workforce sooner is your main priority, compare approved ADN programs and calculate the full timeline including prerequisites and admission cycles. If you want a four-year undergraduate experience or expect to pursue roles that prefer a BSN, compare traditional BSN programs. If you already have a bachelor’s degree, investigate accelerated BSN options—but be realistic about their intensity and prerequisite requirements.</p>
+  <p>Do not choose a school based on the shortest advertised duration alone. Verify that the program is approved by the state board, review its NCLEX outcomes where available, check clinical placement details, and calculate tuition plus fees and living costs.</p>
+
+  <section class="panel">
+    <h2>Frequently asked questions</h2>
+    {faq.map((item) => <details><summary>{item.q}</summary><p>{item.a}</p></details>)}
+  </section>
+
+  <section class="panel sources">
+    <h2>Sources and further reading</h2>
+    <ul>
+      <li><a href="https://www.bls.gov/ooh/healthcare/registered-nurses.htm" rel="noopener noreferrer">U.S. Bureau of Labor Statistics — Registered Nurses</a>: education pathways and licensure overview.</li>
+      <li><a href="https://www.nursingworld.org/content-hub/resources/becoming-a-nurse/nursing-career-pathways/" rel="noopener noreferrer">American Nurses Association — Nursing Career Pathways</a>: overview of ADN and BSN pathways.</li>
+      <li><a href="https://www.aacnnursing.org/education-resources/accelerated-programs" rel="noopener noreferrer">American Association of Colleges of Nursing — Accelerated Programs</a>: accelerated nursing education.</li>
+      <li><a href="https://www.ncsbn.org/nclex.page" rel="noopener noreferrer">National Council of State Boards of Nursing — NCLEX</a>: exam information.</li>
+    </ul>
+    <p class="muted">Program lengths and licensing requirements can change. Confirm details directly with the school and state board of nursing before making an enrollment decision.</p>
+  </section>
+
+  <p>Related reading: <a href="/nursing-career-comparisons/bsn-vs-adn/">BSN vs. ADN</a> · <a href="/nursing-career-comparisons/lpn-vs-rn/">LPN vs. RN</a> · <a href="/nursing-salary/registered-nurse/">Registered Nurse salary by state</a>.</p>
+</main>
+</BaseLayout>
+<style>
+.takeaway{margin:28px 0;background:#f8fbfe}
+.takeaway h2{margin-top:0}
+.table-wrap{overflow-x:auto;margin:20px 0}
+table{min-width:700px}
+td,th{vertical-align:top}
+details{padding:14px 0;border-bottom:1px solid #e1e8f0}
+details:last-child{border-bottom:0}
+summary{cursor:pointer;font-weight:700;color:#102a43}
+details p{color:#526579;margin-bottom:0}
+.sources li{margin:.7rem 0}
+</style>
