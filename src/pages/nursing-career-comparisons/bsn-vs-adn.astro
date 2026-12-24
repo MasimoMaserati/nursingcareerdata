@@ -1,7 +1,37 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="BSN vs. ADN: Which Nursing Degree Should You Choose First?" description="Compare BSN and ADN nursing degrees, program length, clinical education, RN licensure, cost considerations, and long-term career options.">
+<BaseLayout title="BSN vs. ADN: Key Differences" description="Compare BSN and ADN nursing degrees, program length, clinical education, RN licensure, cost considerations, and long-term career options.">
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Do ADN and BSN graduates take the same NCLEX-RN?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Both pathways lead to the same NCLEX-RN examination when the graduate meets the applicable eligibility requirements.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Can an ADN nurse become a nurse practitioner?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes, but the nurse must complete the required educational progression and meet graduate-program admission, certification, and state APRN licensure requirements. Many graduate programs expect a BSN, while some bridge pathways exist.'
+      }
+    },
+    {
+      '@type': 'Question',
+      name: 'Is a BSN always required to work in a hospital?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No universal rule applies to every hospital or role. Some employers hire ADN graduates; others require or prefer a BSN. Check actual job postings and employer policies in your target area.'
+      }
+    }
+  ]
+})} />
 <main>
 <p class="eyebrow"><a href="/nursing-career-comparisons/">Nursing Career Comparisons</a></p>
 <h1>BSN vs. ADN: Which Nursing Degree Should You Choose First?</h1>
